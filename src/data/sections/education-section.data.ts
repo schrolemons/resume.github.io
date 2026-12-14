@@ -12,18 +12,19 @@ const educationSectionData = {
   diplomas: [
     {
       title: 'University of Science and Technology of China',
-      institution: 'Computer Science and Technology',
+      institution: "Master's student in Computer Science and Technology",
       image: import('@/assets/logos/ustc.jpg'),
-      dates: [new Date('2026.09'), new Date('2029.06')],
-      description: "Pursuing a Master's degree.",
+      dates: [new Date(2026, 8), null],
+      description: 'Intelligent Networks and Systems Laboratory (INT Lab)',
       links: [website({ url: 'https://www.ustc.edu.cn/' })],
     },
     {
-      title: 'Jilin University ',
-      institution: 'Cyberspace Security',
+      title: 'Jilin University',
+      institution: "Bachelor's degree in Cyberspace Security",
       image: import('@/assets/logos/jlu.jpg'),
-      dates: [new Date('2022.09'), new Date('2026.06')],
-      description: 'Rank:3/102,Outstanding Graduates.',
+      dates: [new Date(2022, 8), new Date(2026, 5)],
+      description:
+        'Ranked 3rd out of 102. First-Class Scholarship, Outstanding Student, Outstanding Graduate and the Academic Science and Technology Award.',
       links: [website({ url: 'https://www.jlu.edu.cn/' })],
     },
   ],

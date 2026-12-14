@@ -6,7 +6,8 @@ import { visualizer } from 'rollup-plugin-visualizer';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), image(), compress()],
+  // @astrojs/image 0.17 joins file URLs with Windows path separators when caching.
+  integrations: [tailwind(), image(process.platform === 'win32' ? { cacheDir: false } : {}), compress()],
   vite: {
     plugins: [visualizer()],
     resolve: {

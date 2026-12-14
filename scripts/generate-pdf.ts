@@ -1,4 +1,4 @@
-import { exec } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import * as path from 'node:path';
 import * as puppeteer from 'puppeteer';
 import { pdfPage } from 'puppeteer-report';
@@ -7,7 +7,8 @@ const waitFor = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)
 
 const goTo = async (page: puppeteer.Page, url: string) => {
   console.log(`正在访问: ${url}`);
-  await page.goto(url, { waitUntil: 'networkidle0' });
+  const response = await page.goto(url, { waitUntil: 'networkidle0' });
+  if (!response?.ok() || !(await page.$('#cv-preview'))) throw new Error('简历预览页加载失败');
 };
 
 type GoToReturn = ReturnType<typeof goTo>;
@@ -34,24 +35,14 @@ const retry = async ({ promise, retries, retryTime }: RetryOptions): GoToReturn 
 };
 
 const main = async () => {
-  const child = exec('npm run dev', (error, stdout, stderr) => {
-    if (error) {
-      console.error(`执行错误: ${error}`);
-      return;
-    }
-    console.log(`stdout: ${stdout}`);
-    console.error(`stderr: ${stderr}`);
-  });
-
-  // 给开发服务器一些时间启动
-  console.log('启动开发服务器...');
-  await waitFor(5000);
-
   const browser = await puppeteer.launch({ headless: 'new' });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 794, height: 1122, deviceScaleFactor: 2 });
+  // 直接启动 Astro，避免在 Windows 上只关闭 npm 的外层进程。
+  const child = spawn(process.execPath, [require.resolve('astro'), 'dev'], { stdio: 'inherit' });
 
   try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 794, height: 1122, deviceScaleFactor: 2 });
+    await waitFor(3000);
     await retry({
       promise: () => goTo(page, 'http://localhost:3000/pdf'),
       retries: 10, // 增加重试次数
@@ -63,18 +54,20 @@ const main = async () => {
     await pdfPage(page, {
       path: path.join(__dirname, '..', 'public', 'cv.pdf'),
       format: 'A4',
+      scale: 0.93,
       printBackground: true,
       margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' },
     });
 
     console.log('PDF生成成功！');
-  } catch (error) {
-    console.error('生成PDF失败:', error);
   } finally {
-    await browser.close();
     child.kill();
+    await browser.close();
     console.log('浏览器已关闭，开发服务器已停止');
   }
 };
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error('生成PDF失败:', error);
+  process.exitCode = 1;
+});

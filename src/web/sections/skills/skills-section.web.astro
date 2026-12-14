@@ -2,14 +2,16 @@
 import type { SkillsSection } from '@/types/sections/skills-section.types';
 import SectionCard from '@/web/components/section-card.astro';
 import SkillSet from './skill-set.astro';
+import Description from '@/web/components/description.astro';
 
 export interface Props extends SkillsSection {}
 
-const { config, skillSets } = Astro.props;
+const { config, description, skillSets } = Astro.props;
 ---
 
 <SectionCard {...config}>
   <div class="flex flex-col gap-10">
+    {description && <Description content={description} />}
     {skillSets.map((skillSet) => <SkillSet {...skillSet} />)}
   </div>
 </SectionCard>

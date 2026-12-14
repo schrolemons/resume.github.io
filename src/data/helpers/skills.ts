@@ -73,7 +73,6 @@ export const mongoDb = createSkillFactory({
   url: 'https://www.mongodb.com/',
 });
 
-
 export const nextJs = createSkillFactory({
   name: 'js',
   icon: 'fa6-brands:js',
@@ -81,13 +80,13 @@ export const nextJs = createSkillFactory({
 });
 
 export const html = createSkillFactory({
-  name: 'html',
+  name: 'HTML',
   icon: 'fa6-brands:html5',
   iconColor: '#000000',
 });
 
 export const css = createSkillFactory({
-  name: 'css',
+  name: 'CSS',
   icon: 'fa6-brands:css3',
   iconColor: '#000000',
 });
@@ -193,7 +192,7 @@ export const pytorch = createSkillFactory({
 });
 
 export const GO = createSkillFactory({
-  name: 'GO',
+  name: 'Go',
   iconColor: '#4FC08D',
 });
 
@@ -221,15 +220,14 @@ export const create = createSkillFactory({
   iconColor: '#4FC08D',
 });
 
-export const  users = createSkillFactory({
+export const users = createSkillFactory({
   name: 'Team',
   icon: 'fa6-solid:users',
   iconColor: '#4FC08D',
 });
 
 export const person = createSkillFactory({
-  name: 'Single-participate',
+  name: 'Individual',
   icon: 'fa6-solid:person',
   iconColor: '#4FC08D',
 });
-

@@ -1,14 +1,16 @@
 ---
 import Photo from '@/components/photo.astro';
-import type { Photo as PhotoType } from '@/types/shared';
+import type { IconName, Photo as PhotoType } from '@/types/shared';
+import Icon from './icon.astro';
 
 interface Props {
   src?: PhotoType;
+  fallbackIcon?: IconName;
   alt: string;
   size: 'large' | 'small';
 }
 
-const { src, alt, size } = Astro.props;
+const { src, fallbackIcon, alt, size } = Astro.props;
 
 const sizeToClass = /* tw */ {
   large: 'h-18 w-18',
@@ -17,7 +19,7 @@ const sizeToClass = /* tw */ {
 ---
 
 {
-  src && (
+  src ? (
     <Photo
       src={src}
       alt={alt}
@@ -25,5 +27,17 @@ const sizeToClass = /* tw */ {
       width={104}
       height={104}
     />
+  ) : (
+    fallbackIcon && (
+      <div
+        aria-hidden="true"
+        class:list={[
+          'hidden shrink-0 place-items-center rounded-md bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-200 sm:grid',
+          sizeToClass[size],
+        ]}
+      >
+        <Icon name={fallbackIcon} size={size === 'small' ? 24 : 32} />
+      </div>
+    )
   )
 }

@@ -17,7 +17,7 @@ const testimonialsSectionData = {
       content:
         'In nec mattis sem. Morbi purus lorem, euismod ac varius at, aliquet vitae augue. Pellentesque ut facilisis felis. In sed dui blandit, aliquet odio eu, elementum leo. In facilisis dapibus tortor ac volutpat. Cras cursus nec odio maximus elementum.',
       links: [github({ url: '#' }), linkedin({ url: '#' })],
-    }
+    },
   ],
 } as const satisfies ReadonlyDeep<TestimonialsSection>;
 

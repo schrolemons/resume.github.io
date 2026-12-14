@@ -4,7 +4,10 @@ import config from '@/data/config';
 
 const { locale, dateFormat, translations } = config.i18n;
 
-const formatDateRange = ([from, to]: DateRange): string =>
-  format(from, dateFormat, { locale }).concat(' - ', to ? format(to, dateFormat, { locale }) : translations.now);
+const formatDateRange = ([from, to]: DateRange): string => {
+  const start = format(from, dateFormat, { locale });
+  if (to === undefined) return start;
+  return start.concat(' - ', to ? format(to, dateFormat, { locale }) : translations.now);
+};
 
 export default formatDateRange;

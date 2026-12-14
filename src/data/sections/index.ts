@@ -10,8 +10,8 @@ import skillsData from './skills-section.data';
 
 export const sections = {
   main: mainData,
-  skills: skillsData,
   education: educationData,
+  skills: skillsData,
   experience: experienceData,
   portfolio: portfolioData,
   //testimonials: testimonialsData,

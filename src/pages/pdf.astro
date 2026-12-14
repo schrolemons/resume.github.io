@@ -19,15 +19,15 @@ const shouldRenderSection = (section: keyof typeof sections) => sections[section
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>PDF preview</title>
+    <title>{config.meta.title}</title>
     <Fonts />
   </head>
-  <body class="flex flex-col bg-white p-[10mm] print:p-0">
+  <body id="cv-preview" class="bg-white p-[10mm] print:p-0">
     {shouldRenderSection('main') && <MainSection {...sections.main} />}
-     {shouldRenderSection('education') && <EducationSection {...sections.education} />}
-      {shouldRenderSection('experience') && <ExperienceSection {...sections.experience} />}
+    {shouldRenderSection('education') && <EducationSection {...sections.education} />}
     {shouldRenderSection('skills') && <SkillsSection {...sections.skills} />}
-     {shouldRenderSection('portfolio') && <PortfolioSection {...sections.portfolio} />}
+    {shouldRenderSection('experience') && <ExperienceSection {...sections.experience} />}
+    {shouldRenderSection('portfolio') && <PortfolioSection {...sections.portfolio} />}
     {config.pdf?.footer && <Footer>{config.pdf.footer}</Footer>}
   </body>
 </html>

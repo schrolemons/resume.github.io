@@ -27,6 +27,7 @@ export interface SkillSet {
 }
 
 export interface SkillsSection extends Section {
+  description?: string;
   /**
    * Grouped lists of your skills.
    */

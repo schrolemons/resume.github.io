@@ -33,7 +33,7 @@ const favoritesSectionData = {
         image: import('@/assets/favorites/books/book-3.png'),
         title: 'The Art of Loving',
         author: 'Erich Fromm',
-        url: 'https://www.bilibili.com/video/BV1HV411z7Lr/?vd_source=3f6309a98a89ba003f48ba58a398a6b6',
+        url: 'https://www.bilibili.com/video/BV1HV411z7Lr/',
       },
     ],
   },

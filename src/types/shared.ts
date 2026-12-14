@@ -15,12 +15,12 @@ export type IconName = Fa6Brands | Fa6Solid | SimpleIcons | CircleFlags | Ri;
 export type Photo = Promise<{ default: ImageMetadata }> | string;
 
 /**
- * Two date objects representing some time period.
+ * One date for an event, or two dates for a period.
  *
  * If the second date is `null`, it means that the period is still ongoing.
  * In such case, the translation from `config.i18n.translations.now` will be used.
  */
-export type DateRange = [from: Date, to: Date | null];
+export type DateRange = [from: Date, to?: Date | null];
 
 export interface SectionConfig {
   /**

@@ -4,6 +4,10 @@ node_modules
 # OS
 .DS_Store
 
+# Local IDE state and screenshots with private contact details
+/.vs/
+/src/assets/portfolio/zero.png
+
 # Build output
 dist
 stats.html
